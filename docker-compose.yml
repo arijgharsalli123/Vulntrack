@@ -17,6 +17,8 @@ services:
 
   vuln-db:
     image: postgres:16-alpine
+    ports:
+      - "5434:5432"
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -64,6 +66,28 @@ services:
       timeout: 3s
       retries: 10
       start_period: 40s
+
+  vulnerability-service:
+    build: ./vulnerability-service
+    environment:
+      VULN_DB_HOST: vuln-db
+      VULN_DB_PORT: 5432
+      VULN_DB_NAME: ${VULN_DB_NAME}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:8082:8082"
+    depends_on:
+      vuln-db:
+        condition: service_healthy
+    networks: [vulntrack-net]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8082/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 40s
+
   ticketing-service:
     build: ./ticketing-service
     environment:
@@ -80,21 +104,21 @@ services:
       retries: 10
       start_period: 40s
   scan-service:
-      build: ./scan-service
-      environment:
-        SCAN_DB_PATH: /data/scan
-      ports:
-        - "9090:9090"
-        - "8084:8084"
-      volumes:
-        - scan-data:/data
-      networks: [vulntrack-net]
-      healthcheck:
-        test: ["CMD-SHELL", "wget -qO- http://localhost:8084/actuator/health || exit 1"]
-        interval: 10s
-        timeout: 3s
-        retries: 10
-        start_period: 40s
+    build: ./scan-service
+    environment:
+      SCAN_DB_PATH: /data/scan
+    ports:
+      - "9090:9090"
+      - "8084:8084"
+    volumes:
+      - scan-data:/data
+    networks: [vulntrack-net]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8084/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 40s
 
 networks:
   vulntrack-net:
