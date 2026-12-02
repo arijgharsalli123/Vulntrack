@@ -55,7 +55,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "8083:8083"
+      - "127.0.0.1:8083:8083"
     depends_on:
       asset-db:
         condition: service_healthy
@@ -96,7 +96,7 @@ services:
     environment:
       TICKETING_DB_PATH: /data/ticketing
     ports:
-      - "8085:8085"
+      - "127.0.0.1:8085:8085"
     volumes:
       - ticketing-data:/data
     networks: [vulntrack-net]
@@ -111,8 +111,8 @@ services:
     environment:
       SCAN_DB_PATH: /data/scan
     ports:
-      - "9090:9090"
-      - "8084:8084"
+      - "127.0.0.1:9090:9090"
+      - "127.0.0.1:8084:8084"
     volumes:
       - scan-data:/data
     networks: [vulntrack-net]
