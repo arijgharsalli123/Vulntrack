@@ -1,16 +1,36 @@
+
 server:
   port: 8083
 
 spring:
   application:
     name: asset-service
+
+  grpc:
+    client:
+      channel:
+        scan:
+          target: "static://${SCAN_SERVICE_HOST:localhost}:9090"
+
   datasource:
     url: jdbc:postgresql://${ASSET_DB_HOST:localhost}:5432/${ASSET_DB_NAME}
     username: ${POSTGRES_USER}
     password: ${POSTGRES_PASSWORD}
+
   jpa:
     hibernate:
       ddl-auto: update
+    open-in-view: false
+
+scan:
+  client:
+    deadline-seconds: ${SCAN_CLIENT_DEADLINE_SECONDS:5}
+
+vulnerability:
+  client:
+    base-url: http://${VULN_SERVICE_HOST:localhost}:8082
+    connect-timeout-seconds: ${VULN_CLIENT_CONNECT_TIMEOUT_SECONDS:3}
+    read-timeout-seconds: ${VULN_CLIENT_READ_TIMEOUT_SECONDS:3}
 
 management:
   endpoints:

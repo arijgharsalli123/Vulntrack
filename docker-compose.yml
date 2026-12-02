@@ -54,11 +54,17 @@ services:
       ASSET_DB_NAME: ${ASSET_DB_NAME}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      SCAN_SERVICE_HOST: scan-service
+      VULN_SERVICE_HOST: vulnerability-service
     ports:
       - "127.0.0.1:8083:8083"
     depends_on:
       asset-db:
         condition: service_healthy
+      scan-service:
+        condition: service_healthy
+      vulnerability-service:
+        condition: service_healthy  
     networks: [vulntrack-net]
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:8083/actuator/health || exit 1"]
