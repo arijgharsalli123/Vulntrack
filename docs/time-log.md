@@ -33,3 +33,8 @@
 | 22 Nov | 3h30 | scan-service: Scan entity, finding simulator, ScanService, gRPC RPCs with INVALID_ARGUMENT and NOT_FOUND, manual grpcurl checks (US-07, US-08, US-09) |
 | 23 Nov | 3h20 + grpcurl install | scan-service: unit tests, gRPC integration test, Dockerfile, Compose entry, persistence check after restart; grpcurl installed and Windows quoting fixed (US-25, US-27, US-28) |
 | 24 Nov | 2h30 | Sprint 1 review and retro, README skeleton, time log rebuilt, Spring Boot and calendar aligned in the specification, tag v0.1.0, Sprint 2 board ready |
+| 25 Nov | 3h | vulnerability-service: skeleton from asset-service template, Vulnerability entity with unique (asset, CVE) constraint, repository test, Dockerfile, Compose (US-13, US-25) |
+| 30 Nov | 3h | vulnerability-service: search with dynamic filters, GET by id, PATCH status, ProblemDetail errors, service tests (US-14, US-15) |
+| 1 Dec | 3h | vulnerability-service: search with dynamic filters, GET by id, PATCH status, ProblemDetail errors, service tests (US-14, US-15) |
+| 1 Dec | 3h | asset-service: CRUD with validation, unique name, 409/404/400 errors, unit and REST integration tests, localhost-only ports (US-10, US-11) |
+| 1 Dec | 3h | asset-service: POST /assets/{id}/scans (REST to gRPC with 5 s deadline, then import request), 503 handling, unit and API tests (US-12) |
