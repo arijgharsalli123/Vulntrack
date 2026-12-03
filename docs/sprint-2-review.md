@@ -46,9 +46,11 @@ These stories are counted as complete only when all their acceptance criteria ar
 
 **Tests:** scan-service: 13; vulnerability-service: 19; asset-service: 29; api-gateway: 7; plus ticketing-service tests.
 
-**Real time spent:** To be calculated from `docs/time-log.md` after the time entries are finalized.
+**Real time spent:** about 19 h (total recorded for Sprint 2 in `docs/time-log.md`).
 
-Velocity and remaining capacity must be recalculated using the finalized time log and the actual working days available for Sprint 3.
+**Velocity:** about 1.1 points/hour counting only the 21 finished points, about 1.5 points/hour counting the delivered parts of US-11, US-22, US-25, US-26, US-27 and US-28 (about 8 more points).
+
+**Needed for the rest:** about 42 effective points in 8 working days (4 to 11 December, about 32 h at 4 h/day), so about 1.3 points/hour. The observed velocity is below this target for completed points alone, but above it when delivered partial work is included. The plan therefore has limited margin and depends on completing the remaining acceptance criteria without delays.
 
 ## 4. Technical decisions
 
@@ -57,7 +59,7 @@ Velocity and remaining capacity must be recalculated using the finalized time lo
 - **D9 - Background import:** The import runs asynchronously. The 202 response is sent after a quick check that the scan exists, so an invalid scanId or unavailable scan-service is reported immediately.
 - **D10 - Timeout hierarchy:** The 5-second gRPC deadline and 3-second REST timeout in asset-service are below the Gateway's 10-second timeout. This prevents the Gateway from timing out before the downstream service can return its own error.
 - **D11 - Gateway technology:** Spring Cloud Gateway 5, using release train 2025.1.4, with the reactive server and Spring Boot 4.1.2. A single `/api/v1` prefix is used. Only health and info are exposed by Actuator.
-- **D12 - Port exposure:** Published service ports are bound to `127.0.0.1` for local development. The final Compose configuration should expose only the Gateway externally.
+- **D12 - Port exposure:** Published service ports are bound to `127.0.0.1` for local development. The final Compose configuration should expose only the Gateway externally. The Gateway is published on host port `8081` (container port `8080`) because Windows host port `8080` is occupied by the local Oracle TNS Listener process (`TNSLSNR`, PID `5052`).
 
 ## 5. Resilience tests
 
@@ -105,7 +107,7 @@ Add `scripts/load-env.ps1` to load `.env` into the current PowerShell session wi
 
 ## 8. Sprint 3 plan
 
-**Planned period:** 4 - 11 December 2026.
+**Planned period:** 4 - 8 December 2026 (5 working days). Sprint 4 (9 - 11 December) covers the fresh-machine test, README, report and defence preparation; 12 December is the buffer.
 
 **Goal:** A CRITICAL finding creates a SOAP ticket. If ticketing-service is unavailable, the finding is saved with PENDING status within the configured timeout. The complete Compose environment starts successfully with one command.
 
@@ -113,10 +115,11 @@ Add `scripts/load-env.ps1` to load `.env` into the current PowerShell session wi
 
 1. SOAP client for CRITICAL findings (US-16).
 2. Network timeouts, retry, circuit breaker and PENDING fallback (US-20, US-21).
-3. Report aggregation and Resilience4j (US-17, US-18).
-4. Complete Compose, Dockerfiles, Actuator and environment configuration (US-26, US-25, US-22, US-23).
-5. Remaining unit and integration tests and OpenAPI export (US-27, US-28, US-11).
+3. Reprocessing of PENDING tickets (US-24), needed for the defence scenario: stop ticketing-service, finding saved as PENDING, restart, ticket created.
+4. Report aggregation and Resilience4j (US-17, US-18).
+5. Complete Compose, Dockerfiles, Actuator and environment configuration (US-26, US-25, US-22, US-23).
+6. Remaining unit and integration tests and OpenAPI export (US-27, US-28, US-11).
 
-**Checkpoint:** Review progress on 8 December. Target completion and release review by 11 December, subject to the remaining acceptance criteria.
+**Checkpoint:** Review and tag `v0.3.0` on 8 December.
 
-If the schedule slips, reduce scope in this order: bonus work, non-essential report-service details, then US-24. Do not cut SOAP ticket creation with resilience, complete Compose validation, or testing on a fresh machine.
+If the schedule slips, reduce scope in this order: bonus work, non-essential report-service details, then non-essential polish. Do not cut SOAP ticket creation with resilience, US-24 PENDING reprocessing, complete Compose validation, or the fresh-machine test.
