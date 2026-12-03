@@ -37,7 +37,7 @@ public class ScanLaunchService {
 
         log.info("Scan {} started for asset {}", scan.scanId(), asset.getId());
 
-        vulnerabilityClient.requestImport(scan.scanId(), asset.getId());
+        vulnerabilityClient.requestImport(scan.scanId(), asset.getId(), asset.getName());
 
         return new ScanLaunch(scan.scanId(), scan.status());
     }

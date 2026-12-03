@@ -18,7 +18,7 @@ This is the plan; the real OpenAPI files will be generated from the code.
 
 | Method and URI | Description | Success | Errors |
 |---|---|---|---|
-| `POST /api/v1/scan-imports` | Import the findings of a scan (body: `scanId`, `assetId`) | 202 | 400, 503 |
+| `POST /api/v1/scan-imports` | Import the findings of a scan (body: `scanId`, `assetId`, optional `assetName`, used in the ticket) | 202 | 400, 503 |
 | `GET /api/v1/vulnerabilities` | List and filter (`assetId`, `severity`, `ticketStatus`) | 200 | |
 | `GET /api/v1/vulnerabilities/{id}` | Get one vulnerability | 200 | 404 |
 | `PATCH /api/v1/vulnerabilities/{id}` | Change status (`OPEN` / `FIXED`) | 200 | 400, 404 |

@@ -55,6 +55,8 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       SCAN_SERVICE_HOST: scan-service
+      TICKETING_SERVICE_HOST: ticketing-service
+      TICKETING_SERVICE_PORT: 8085
       VULN_SERVICE_HOST: vulnerability-service
     ports:
       - "127.0.0.1:8083:8083"
@@ -82,12 +84,16 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       SCAN_SERVICE_HOST: scan-service
+      TICKETING_SERVICE_HOST: ticketing-service
+      TICKETING_SERVICE_PORT: 8085
     ports:
       - "127.0.0.1:8082:8082"
     depends_on:
       vuln-db:
         condition: service_healthy
       scan-service:
+        condition: service_healthy
+      ticketing-service:
         condition: service_healthy
     networks: [vulntrack-net]
     healthcheck:
