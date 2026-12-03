@@ -64,7 +64,7 @@ class ScanLaunchServiceTest {
         assertThat(launch).isEqualTo(new ScanLaunch("SCAN-1", "RUNNING"));
         InOrder order = inOrder(scanClient, vulnerabilityClient);
         order.verify(scanClient).startScan("asset-1", "web-server-01", "SERVER");
-        order.verify(vulnerabilityClient).requestImport("SCAN-1", "asset-1");
+        order.verify(vulnerabilityClient).requestImport("SCAN-1", "asset-1", "web-server-01");
     }
 
     @Test
@@ -87,7 +87,7 @@ class ScanLaunchServiceTest {
         assertThatThrownBy(() -> service.launch("asset-1"))
                 .isInstanceOf(ScanUnavailableException.class);
 
-        verify(vulnerabilityClient, never()).requestImport(any(), any());
+        verify(vulnerabilityClient, never()).requestImport(any(), any(), any());
     }
 
     @Test
@@ -96,7 +96,7 @@ class ScanLaunchServiceTest {
         when(scanClient.startScan(any(), any(), any()))
                 .thenReturn(new StartedScan("SCAN-1", "RUNNING"));
         doThrow(new ImportUnavailableException("SCAN-1", null))
-                .when(vulnerabilityClient).requestImport("SCAN-1", "asset-1");
+                .when(vulnerabilityClient).requestImport("SCAN-1", "asset-1", "web-server-01");
 
         assertThatThrownBy(() -> service.launch("asset-1"))
                 .isInstanceOfSatisfying(ImportUnavailableException.class,

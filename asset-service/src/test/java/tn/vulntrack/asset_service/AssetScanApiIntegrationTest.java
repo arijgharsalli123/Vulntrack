@@ -89,7 +89,7 @@ class AssetScanApiIntegrationTest {
 
         assertThat(response.statusCode()).isEqualTo(202);
         assertThat(response.body()).contains("\"scanId\":\"SCAN-123\"", "RUNNING");
-        verify(vulnerabilityClient).requestImport("SCAN-123", assetId);
+        verify(vulnerabilityClient).requestImport(eq("SCAN-123"), eq(assetId), any());
     }
 
     @Test
@@ -113,7 +113,7 @@ class AssetScanApiIntegrationTest {
 
         assertThat(response.statusCode()).isEqualTo(503);
         assertThat(response.body()).contains("scan-service is currently unavailable");
-        verify(vulnerabilityClient, never()).requestImport(any(), any());
+        verify(vulnerabilityClient, never()).requestImport(any(), any(), any());
     }
 
     @Test
@@ -124,7 +124,7 @@ class AssetScanApiIntegrationTest {
                 .thenReturn(new StartedScan("SCAN-123", "RUNNING"));
 
         doThrow(new ImportUnavailableException("SCAN-123", null))
-                .when(vulnerabilityClient).requestImport("SCAN-123", assetId);
+                .when(vulnerabilityClient).requestImport(eq("SCAN-123"), eq(assetId), any());
 
         HttpResponse<String> response = send(
                 "POST", "/api/v1/assets/" + assetId + "/scans", null);
