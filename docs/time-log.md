@@ -38,3 +38,4 @@
 | 1 Dec | 3h | vulnerability-service: search with dynamic filters, GET by id, PATCH status, ProblemDetail errors, service tests (US-14, US-15) |
 | 1 Dec | 3h | asset-service: CRUD with validation, unique name, 409/404/400 errors, unit and REST integration tests, localhost-only ports (US-10, US-11) |
 | 1 Dec | 3h | asset-service: POST /assets/{id}/scans (REST to gRPC with 5 s deadline, then import request), 503 handling, unit and API tests (US-12) |
+| 2 Dec | 4h | api-gateway: Spring Cloud Gateway routes for assets, vulnerabilities and scan imports, routing tests with fake backends, compose entry, end-to-end demo script (US-19) |
