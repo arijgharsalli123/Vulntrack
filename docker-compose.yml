@@ -129,6 +129,25 @@ services:
       retries: 10
       start_period: 40s
 
+  api-gateway:
+    build: ./api-gateway
+    environment:
+      ASSET_SERVICE_HOST: asset-service
+      VULN_SERVICE_HOST: vulnerability-service
+    ports:
+      - "127.0.0.1:8081:8080"
+    depends_on:
+      asset-service:
+        condition: service_healthy
+      vulnerability-service:
+        condition: service_healthy
+    networks: [vulntrack-net]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 40s
 networks:
   vulntrack-net:
 
