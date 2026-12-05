@@ -1,4 +1,4 @@
-﻿server:
+server:
   port: 8080
 
 spring:
@@ -20,6 +20,11 @@ spring:
               uri: http://${VULN_SERVICE_HOST:localhost}:${VULN_SERVICE_PORT:8082}
               predicates:
                 - Path=/api/v1/vulnerabilities/**,/api/v1/scan-imports/**
+
+            - id: report-service
+              uri: http://report-service:8086
+              predicates:
+                - Path=/api/v1/reports,/api/v1/reports/**
 
 management:
   endpoints:
