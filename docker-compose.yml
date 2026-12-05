@@ -17,8 +17,6 @@ services:
 
   vuln-db:
     image: postgres:16-alpine
-    ports:
-      - "5434:5432"
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -77,15 +75,9 @@ services:
       TICKETING_SERVICE_HOST: ticketing-service
       TICKETING_SERVICE_PORT: 8085
       VULN_SERVICE_HOST: vulnerability-service
-    ports:
-      - "127.0.0.1:8083:8083"
     depends_on:
       asset-db:
         condition: service_healthy
-      scan-service:
-        condition: service_healthy
-      vulnerability-service:
-        condition: service_healthy  
     networks: [vulntrack-net]
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:8083/actuator/health || exit 1"]
@@ -105,14 +97,8 @@ services:
       SCAN_SERVICE_HOST: scan-service
       TICKETING_SERVICE_HOST: ticketing-service
       TICKETING_SERVICE_PORT: 8085
-    ports:
-      - "127.0.0.1:8082:8082"
     depends_on:
       vuln-db:
-        condition: service_healthy
-      scan-service:
-        condition: service_healthy
-      ticketing-service:
         condition: service_healthy
     networks: [vulntrack-net]
     healthcheck:
@@ -126,8 +112,6 @@ services:
     build: ./ticketing-service
     environment:
       TICKETING_DB_PATH: /data/ticketing
-    ports:
-      - "127.0.0.1:8085:8085"
     volumes:
       - ticketing-data:/data
     networks: [vulntrack-net]
@@ -141,9 +125,6 @@ services:
     build: ./scan-service
     environment:
       SCAN_DB_PATH: /data/scan
-    ports:
-      - "127.0.0.1:9090:9090"
-      - "127.0.0.1:8084:8084"
     volumes:
       - scan-data:/data
     networks: [vulntrack-net]
