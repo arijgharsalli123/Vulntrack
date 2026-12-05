@@ -47,6 +47,25 @@ services:
       timeout: 3s
       retries: 10
 
+  report-service:
+    build: ./report-service
+    environment:
+      REPORT_DB_HOST: report-db
+      REPORT_DB_NAME: ${REPORT_DB_NAME}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      VULNERABILITY_BASE_URL: http://vulnerability-service:8082
+    depends_on:
+      report-db:
+        condition: service_healthy
+    networks: [vulntrack-net]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8086/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 40s
+
   asset-service:
     build: ./asset-service
     environment:
@@ -146,6 +165,8 @@ services:
       asset-service:
         condition: service_healthy
       vulnerability-service:
+        condition: service_healthy
+      report-service:
         condition: service_healthy
     networks: [vulntrack-net]
     healthcheck:
