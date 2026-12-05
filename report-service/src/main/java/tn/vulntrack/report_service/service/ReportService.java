@@ -8,7 +8,7 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
-import tn.vulntrack.report_service.client.VulnerabilityClient;
+import tn.vulntrack.report_service.client.VulnerabilityGateway;
 import tn.vulntrack.report_service.client.VulnerabilitySummary;
 import tn.vulntrack.report_service.exception.ReportNotFoundException;
 import tn.vulntrack.report_service.model.Report;
@@ -19,9 +19,9 @@ import tn.vulntrack.report_service.repository.ReportRepository;
 public class ReportService {
 
     private final ReportRepository repository;
-    private final VulnerabilityClient vulnerabilityClient;
+    private final VulnerabilityGateway vulnerabilityClient;
 
-    public ReportService(ReportRepository repository, VulnerabilityClient vulnerabilityClient) {
+    public ReportService(ReportRepository repository, VulnerabilityGateway vulnerabilityClient) {
         this.repository = repository;
         this.vulnerabilityClient = vulnerabilityClient;
     }
@@ -39,7 +39,7 @@ public class ReportService {
         for (VulnerabilitySummary v : vulnerabilities) {
             counts.computeIfPresent(v.severity(), (key, total) -> total + 1);
 
-            // D17 : un ticket ouvert = ticket créé sur une faille encore OPEN
+            // D17 : un ticket ouvert = ticket crÃ©Ã© sur une faille encore OPEN
             if ("CREATED".equals(v.ticketStatus()) && "OPEN".equals(v.status())) {
                 openTickets++;
             }

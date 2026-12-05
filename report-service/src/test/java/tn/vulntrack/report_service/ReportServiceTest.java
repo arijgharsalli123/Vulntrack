@@ -16,7 +16,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import tn.vulntrack.report_service.client.VulnerabilityClient;
+import tn.vulntrack.report_service.client.VulnerabilityGateway;
 import tn.vulntrack.report_service.client.VulnerabilitySummary;
 import tn.vulntrack.report_service.exception.ReportNotFoundException;
 import tn.vulntrack.report_service.exception.VulnerabilityServiceUnavailableException;
@@ -33,7 +33,7 @@ class ReportServiceTest {
     ReportRepository repository;
 
     @Mock
-    VulnerabilityClient client;
+    VulnerabilityGateway client;
 
     @InjectMocks
     ReportService service;
