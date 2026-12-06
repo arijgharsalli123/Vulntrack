@@ -39,3 +39,8 @@
 | 1 Dec | 3h | asset-service: CRUD with validation, unique name, 409/404/400 errors, unit and REST integration tests, localhost-only ports (US-10, US-11) |
 | 1 Dec | 3h | asset-service: POST /assets/{id}/scans (REST to gRPC with 5 s deadline, then import request), 503 handling, unit and API tests (US-12) |
 | 2 Dec | 4h | api-gateway: Spring Cloud Gateway routes for assets, vulnerabilities and scan imports, routing tests with fake backends, compose entry, end-to-end demo script (US-19) |
+ 3 Dec | 5h | Jour 9 : création de ticket SOAP pour les failles CRITICAL, repli PENDING, assetName dans la demande d'import (US-16) |
+| 4 Dec | 5h | Jour 10 : retry, circuit breaker et repli PENDING sur l'appel SOAP (US-21) ; retraitement automatique des PENDING toutes les 15 s et démo de panne (US-24) |
+| 5 Dec | 5h | Jour 11 : report-service (US-17, US-18) avec retry et circuit breaker ; Dockerfile, Compose, route gateway (US-25) ; timeouts sur tous les appels réseau (US-20) ; 13 tests verts, démo de panne validée |
+| 6 Dec | 4h | Jour 12 : Compose complet, seule la gateway publiée, healthchecks et depends_on (US-26) ; Actuator et logs stdout (US-22) ; .env.example complet (US-23) ; démarrage à froid et démo de panne validés |
+| 7 Dec | 5h | Jour 13 : tests d'intégration REST (report-service), SOAP (ticketing-service) et gRPC (scan-service) (US-28) ; tests unitaires par service (US-27) ; export OpenAPI des trois services REST avec springdoc (US-11) |
